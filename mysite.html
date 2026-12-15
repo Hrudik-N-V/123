@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECE Portfolio | Systems & Innovation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-cyan: #00f2ff;
+            --neon-purple: #bc13fe;
+        }
+        body {
+            font-family: 'Space+Grotesk', sans-serif;
+            background-color: #030303;
+            color: #e5e7eb;
+            overflow-x: hidden;
+        }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Hero Animation Background */
+        .circuit-pattern {
+            background-image: radial-gradient(circle at 2px 2px, rgba(0, 242, 255, 0.1) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+
+        /* Neon Glows */
+        .neon-text-cyan { text-shadow: 0 0 10px rgba(0, 242, 255, 0.5); }
+        .neon-border-cyan:hover { border-color: var(--neon-cyan); box-shadow: 0 0 15px rgba(0, 242, 255, 0.2); }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #030303; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--neon-cyan); }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float { animation: float 4s ease-in-out infinite; }
+    </style>
+</head>
+<body x-data="portfolioData()">
+
+    <div class="fixed top-0 left-0 h-1 bg-gradient-to-r from-cyan-500 to-purple-600 z-[100] transition-all duration-300" id="scrollProgress"></div>
+
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/5 px-6 md:px-12 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-cyan-500 rounded-sm flex items-center justify-center font-bold text-black italic">E</div>
+            <span class="font-bold tracking-tighter text-xl uppercase">ECE<span class="text-cyan-500">_</span>LAB</span>
+        </div>
+        <div class="hidden md:flex space-x-10 text-xs font-medium uppercase tracking-[0.2em]">
+            <a href="#about" class="hover:text-cyan-400 transition">About</a>
+            <a href="#skills" class="hover:text-cyan-400 transition">Skills</a>
+            <a href="#projects" class="hover:text-cyan-400 transition">Projects</a>
+            <a href="#achievements" class="hover:text-cyan-400 transition">Milestones</a>
+        </div>
+        <button class="mono text-[10px] border border-cyan-500/50 px-4 py-2 rounded hover:bg-cyan-500/10 transition text-cyan-400">
+            CONNECT.exe
+        </button>
+    </nav>
+
+    <section class="relative min-h-screen flex flex-col justify-center items-center px-6 overflow-hidden">
+        <div class="absolute inset-0 circuit-pattern -z-10"></div>
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-600/10 blur-[120px] rounded-full animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/10 blur-[120px] rounded-full animate-pulse"></div>
+
+        <div class="text-center z-10">
+            <div class="mono text-cyan-500 text-sm mb-6 tracking-widest opacity-80 animate-bounce">
+                &lt; ELECTRONICS & COMMUNICATION ENGINEER /&gt;
+            </div>
+            <h1 class="text-6xl md:text-9xl font-bold mb-8 tracking-tighter leading-none">
+                HARDWARE <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">MEETS AI.</span>
+            </h1>
+            <p class="max-w-xl mx-auto text-gray-400 text-lg md:text-xl mb-12 font-light">
+                Engineering intelligent systems through <span class="text-white font-medium">Embedded Design, VLSI, and Neural Networks.</span>
+            </p>
+            <div class="flex flex-wrap gap-6 justify-center">
+                <a href="#projects" class="px-10 py-4 bg-white text-black font-bold rounded hover:bg-cyan-400 transition duration-300">EXPLORE WORK</a>
+                <a href="#" class="px-10 py-4 glass border border-white/20 font-bold rounded hover:bg-white/5 transition duration-300">GET RESUME</a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30">
+            <span class="mono text-[10px] tracking-widest">SCROLL</span>
+            <div class="w-px h-12 bg-gradient-to-b from-cyan-500 to-transparent"></div>
+        </div>
+    </section>
+
+    <section class="py-16 border-y border-white/5 bg-white/[0.01]">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12">
+            <template x-for="stat in stats">
+                <div class="text-center group">
+                    <div class="text-4xl md:text-5xl font-bold text-white mb-2 group-hover:text-cyan-400 transition" x-text="stat.value"></div>
+                    <div class="mono text-[10px] text-gray-500 uppercase tracking-widest" x-text="stat.label"></div>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <section id="skills" class="py-32 max-w-7xl mx-auto px-6">
+        <div class="mb-20">
+            <h2 class="text-4xl md:text-6xl font-bold tracking-tighter mb-4 italic">SKILL_STACK</h2>
+            <div class="h-1 w-20 bg-cyan-500"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <template x-for="(skillGroup, category) in skillCategories">
+                <div class="glass p-8 rounded-2xl neon-border-cyan transition-all duration-500">
+                    <h3 class="mono text-cyan-500 text-xs mb-8 tracking-widest uppercase" x-text="category"></h3>
+                    <div class="space-y-6">
+                        <template x-for="skill in skillGroup">
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-medium" x-text="skill.name"></span>
+                                    <span class="text-gray-500 mono" x-text="skill.level + '%'"></span>
+                                </div>
+                                <div class="h-[2px] w-full bg-white/10">
+                                    <div class="h-full bg-cyan-500 shadow-[0_0_8px_rgba(0,242,255,0.6)]" :style="`width: ${skill.level}%` "></div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <section id="projects" class="py-32 bg-zinc-950/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                <div>
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tighter mb-4 italic">SELECTED_PROJECTS</h2>
+                    <p class="text-gray-500 mono text-sm">Validated hardware & software architectures.</p>
+                </div>
+                <div class="flex gap-4 glass p-1 rounded-lg">
+                    <template x-for="cat in ['All', 'Embedded', 'IoT', 'AI']">
+                        <button 
+                            @click="activeFilter = cat" 
+                            :class="activeFilter === cat ? 'bg-cyan-500 text-black' : 'text-gray-400 hover:text-white'"
+                            class="px-6 py-2 rounded text-xs font-bold transition uppercase" 
+                            x-text="cat">
+                        </button>
+                    </template>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <template x-for="project in filteredProjects" :key="project.title">
+                    <div class="group relative overflow-hidden rounded-3xl glass border-white/5 hover:border-cyan-500/30 transition-all duration-700">
+                        <div class="aspect-video overflow-hidden grayscale group-hover:grayscale-0 transition duration-700">
+                            <img :src="project.image" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="">
+                        </div>
+                        <div class="p-8">
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="mono text-[10px] text-cyan-500 border border-cyan-500/30 px-2 py-1 rounded" x-text="project.tech"></span>
+                                <div class="flex gap-4 text-xl">
+                                    <a :href="project.github" class="hover:text-cyan-400 transition"><i class="fa-brands fa-github"></i></a>
+                                    <a :href="project.demo" class="hover:text-cyan-400 transition"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                </div>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4 group-hover:text-cyan-400 transition" x-text="project.title"></h3>
+                            <p class="text-gray-400 leading-relaxed text-sm mb-6" x-text="project.description"></p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements" class="py-32 max-w-4xl mx-auto px-6">
+        <h2 class="text-4xl font-bold mb-20 text-center tracking-tighter italic font-bold uppercase underline decoration-cyan-500">Timeline.log</h2>
+        <div class="relative border-l border-white/10 ml-4 md:ml-0">
+            <template x-for="item in achievements">
+                <div class="mb-16 ml-8 relative">
+                    <div class="absolute -left-[41px] top-0 w-5 h-5 bg-black border-2 border-cyan-500 rounded-full"></div>
+                    <span class="mono text-xs text-cyan-500 mb-2 block" x-text="item.date"></span>
+                    <h3 class="text-xl font-bold mb-2" x-text="item.title"></h3>
+                    <p class="text-gray-500 text-sm max-w-lg" x-text="item.desc"></p>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-20">
+            <div>
+                <h2 class="text-6xl font-bold mb-8 tracking-tighter">LET'S <br> <span class="text-cyan-500 italic">INTERFACE.</span></h2>
+                <p class="text-gray-400 text-lg mb-12">I'm currently looking for Internship opportunities or collaborative Research projects.</p>
+                <div class="space-y-6">
+                    <div class="flex items-center gap-6 group">
+                        <div class="w-12 h-12 glass rounded flex items-center justify-center text-cyan-500 group-hover:bg-cyan-500 group-hover:text-black transition">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <span class="mono text-sm">engineer@gecpalakkad.ac.in</span>
+                    </div>
+                    <div class="flex items-center gap-6 group">
+                        <div class="w-12 h-12 glass rounded flex items-center justify-center text-cyan-500 group-hover:bg-cyan-500 group-hover:text-black transition">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </div>
+                        <span class="mono text-sm">linkedin.com/in/ece-student</span>
+                    </div>
+                </div>
+            </div>
+            
+            <form class="glass p-10 rounded-3xl space-y-6">
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="mono text-[10px] uppercase text-gray-500 tracking-widest">Name</label>
+                        <input type="text" class="w-full bg-white/5 border border-white/10 p-3 rounded focus:border-cyan-500 outline-none transition">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="mono text-[10px] uppercase text-gray-500 tracking-widest">Subject</label>
+                        <input type="text" class="w-full bg-white/5 border border-white/10 p-3 rounded focus:border-cyan-500 outline-none transition">
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <label class="mono text-[10px] uppercase text-gray-500 tracking-widest">Message</label>
+                    <textarea rows="4" class="w-full bg-white/5 border border-white/10 p-3 rounded focus:border-cyan-500 outline-none transition"></textarea>
+                </div>
+                <button class="w-full py-4 bg-cyan-600 hover:bg-cyan-500 text-black font-bold rounded uppercase tracking-[0.2em] transition">Transmit Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/5 text-center text-gray-600">
+        <p class="mono text-[10px] tracking-widest">DESIGNED & ENGINEERED BY ECE STUDENT // 2026</p>
+    </footer>
+
+    <script>
+        // Scroll Progress
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("scrollProgress").style.width = scrolled + "%";
+        };
+
+        // Portfolio Content Management
+        function portfolioData() {
+            return {
+                activeFilter: 'All',
+                stats: [
+                    { label: 'Projects Completed', value: '14' },
+                    { label: 'Technical Awards', value: '06' },
+                    { label: 'Certifications', value: '09' },
+                    { label: 'Cores Managed', value: '128' }
+                ],
+                skillCategories: {
+                    'Hardware & Electronics': [
+                        { name: 'Verilog / HDL', level: 85 },
+                        { name: 'Circuit Analysis', level: 90 },
+                        { name: 'Embedded C', level: 95 }
+                    ],
+                    'Software & AI': [
+                        { name: 'Python / NumPy', level: 88 },
+                        { name: 'PyTorch / ML', level: 75 },
+                        { name: 'Linux / ROS', level: 80 }
+                    ],
+                    'Tools & Prototyping': [
+                        { name: 'MATLAB', level: 85 },
+                        { name: 'Git / CI-CD', level: 92 },
+                        { name: 'Arduino / ESP32', level: 98 }
+                    ]
+                },
+                projects: [
+                    {
+                        title: "ReNova: Self-Healing Systems",
+                        tech: "EMBEDDED • HARDWARE",
+                        category: "Embedded",
+                        image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
+                        description: "An autonomous structural monitoring system using piezoelectric sensors and feedback control loops.",
+                        github: "#", demo: "#"
+                    },
+                    {
+                        title: "Edge-AI Smart Grid",
+                        tech: "AI • IOT • PYTHON",
+                        category: "AI",
+                        image: "https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&w=800&q=80",
+                        description: "Deployed deep learning models on low-power edge devices to optimize power distribution in real-time.",
+                        github: "#", demo: "#"
+                    },
+                    {
+                        title: "Node-Zero ESP32 Gateway",
+                        tech: "IOT • C++ • MQTT",
+                        category: "IoT",
+                        image: "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=800&q=80",
+                        description: "A custom-designed IoT gateway supporting 100+ nodes with industrial-grade encryption protocols.",
+                        github: "#", demo: "#"
+                    },
+                    {
+                        title: "FPGA Audio Processor",
+                        tech: "VLSI • VERILOG",
+                        category: "Embedded",
+                        image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
+                        description: "Real-time digital signal processing (DSP) implementation for audio filtering and noise cancellation.",
+                        github: "#", demo: "#"
+                    }
+                ],
+                achievements: [
+                    { date: "MAR 2026", title: "Keynote: Node-Zero Workshop", desc: "Organized and led a hands-on workshop for 60+ engineering students on ESP32 & IoT Architecture." },
+                    { date: "OCT 2025", title: "National Level Hackathon Finalist", desc: "Ranked Top 5 in Smart India Hackathon for the 'ReNova' self-healing glass substrate project." },
+                    { date: "SEP 2025", title: "ISTE Leadership - Navam", desc: "Organized Navam 2025, a fresher orientation program focused on technical skill-building." },
+                    { date: "JUN 2025", title: "Cloud AI Certification", desc: "Successfully completed professional certification in Cloud Computing & Edge Intelligence." }
+                ],
+                get filteredProjects() {
+                    if (this.activeFilter === 'All') return this.projects;
+                    return this.projects.filter(p => p.category === this.activeFilter);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
